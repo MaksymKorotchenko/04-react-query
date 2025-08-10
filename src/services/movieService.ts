@@ -5,20 +5,25 @@ const TOKEN = import.meta.env.VITE_TMDB_TOKEN;
 
 interface GetMoviesResponse {
   results: Movie[];
+  page: number;
+  total_pages: number;
 }
 
-export const getMovies = async (searchQuery: string): Promise<Movie[]> => {
-  const options = {
-    params: { query: searchQuery },
-    method: "GET",
-    headers: {
-      accept: "application/json",
-      Authorization: `Bearer ${TOKEN}`,
-    },
-  };
+export const getMovies = async (
+  searchQuery: string,
+  page: number
+): Promise<GetMoviesResponse> => {
   const response = await axios.get<GetMoviesResponse>(
     "https://api.themoviedb.org/3/search/movie",
-    options
+    {
+      params: { query: searchQuery, page },
+      method: "GET",
+      headers: {
+        accept: "application/json",
+        Authorization: `Bearer ${TOKEN}`,
+      },
+    }
   );
-  return response.data.results;
+
+  return response.data;
 };
